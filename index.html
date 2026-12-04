@@ -158,7 +158,7 @@
     <div class="kicker">Independent AI Systems Designer</div>
     <h1>Phillip<br>Packer</h1>
     <p class="tagline">I design rules that decide when an AI's answer is <mark>ready to use</mark>, and I build software that enforces them.</p>
-    <p class="role">Before AI, I spent 25 years running sales territories on my own. That work taught me to look for where a system breaks before it costs someone. Since 2024 I have pointed that habit at AI.</p>
+    <p class="role">Before AI, I spent 25 years running sales territories on my own. That work taught me to look for where a system breaks before it costs someone. I taught myself AI systems design by working directly with AI models: I looked for where they got things wrong, wrote rules to address it, and tested what changed.</p>
     <nav class="jump">
       <a href="#what">What I build</a>
       <a href="#proof">Proof</a>
@@ -191,7 +191,7 @@
 
   <section id="proof">
     <h2>Proof</h2>
-    <p>This is working software, not a set of slides. The source code is private, but here is what can be checked about it.</p>
+    <p>The source code is private. Here are the test results and a few recorded runs.</p>
 
     <div class="stat-grid">
       <div class="stat-box"><div class="n">1,499</div><div class="l">automated tests, all passing</div></div>
@@ -255,16 +255,21 @@
   <section id="axis">
     <h2>AXIS</h2>
     <p>AXIS (Adaptive Expression Intelligence System) adapts an AI answer for the reader. A manager might want three lines; an analyst might want the reasoning. The format can change. What the evidence supports, how certain it is, and what remains unknown should not.</p>
-    <h3 class="minor">Same finding, two ways</h3>
-    <p><strong>Quick brief:</strong> In the pilot, throughput rose 12% on one shift. Two shifts were untested. Confidence is moderate, and any rollout needs a way to roll back.</p>
-    <p><strong>Detailed:</strong> The pilot measured a 12% increase in throughput on the one shift tested. The other two shifts were not tested, so the result does not establish what would happen there. Confidence is moderate. If the pilot is expanded, a rollback option must remain available.</p>
-    <p>This example is illustrative. AXIS changes how an answer is presented; it does not verify new facts. The ChatGPT plugin is private.</p>
+    <h3 class="minor">Fictional example: same finding, two ways</h3>
+    <p><strong>Quick brief:</strong> In the pilot, throughput rose 12% on one shift (moderate confidence); the other two shifts weren’t tested, and any rollout needs a way to roll back.</p>
+    <p><strong>Detailed:</strong></p>
+    <ul>
+      <li><strong>Result:</strong> The pilot measured a 12% increase in throughput on the one shift tested. Confidence is moderate.</li>
+      <li><strong>Limit:</strong> The other two shifts weren’t tested. The result doesn’t tell us what would happen there.</li>
+      <li><strong>Rollout condition:</strong> If the pilot expands, there must be a way to roll back.</li>
+    </ul>
+    <p>AXIS changes how an answer is presented; it doesn’t verify new facts. The ChatGPT plugin is private.</p>
   </section>
 
   <section id="guidewright">
     <h2>Guidewright</h2>
-    <p>Guidewright puts the method in front of people who don't write code. It is a web app that asks plain questions about a task and turns the answers into an operating guide: instructions and safeguards you paste at the start of a conversation with an AI assistant. It was called ITF Stack Builder until November 2026.</p>
-    <p>Behind the questions, the framework decides which rules a guide carries and in what order, but none of that vocabulary reaches the user. Each guide comes with a design record and a test pack. The test pack has you run the same tasks with and without the guide, because an assistant following a guide is not the same as the guide improving its answers.</p>
+    <p>Answer a few questions in Guidewright, then copy a reusable guide into a new AI chat. The guide sets out what the assistant should do and what limits it should follow. Guidewright was called ITF Stack Builder until November 2026.</p>
+    <p>Each guide comes with a record of how it was built and tests you can run with and without the guide. An assistant following a guide isn’t the same as the guide improving its answers.</p>
 
     <figure class="shot">
       <img src="guidewright-home.jpg" width="800" height="500" loading="lazy" alt="The Guidewright home screen: a confidential-beta notice, then a heading reading 'Build a reusable operating guide for an AI assistant', with 'reusable' highlighted in yellow, beside an illustration of a builder stacking the five parts of a guide.">
@@ -282,7 +287,7 @@
     <p style="margin-top: 26px;">It is upfront about what it can't do. A guide built from the basic questions adds general rules, not subject expertise, and the app says so until specialized instructions are added. Every guide also says that an assistant claiming it checked something is not proof that it did.</p>
 
     <div class="proof-notice">
-      <strong>Status:</strong> 2.1.1 is a verified beta. The redesigned 2.2 preview (2.2.0-alpha.14) is being changed based on its first tester's feedback. The tester found that ChatGPT ignored a guide attached as a file but followed it when pasted, so copying the guide is now the main button. The text is larger and the builder needs less reading. The beta is available to try on request, under tester terms.
+      <strong>Status:</strong> 2.1.1 is a verified beta, and 2.2.0-alpha.17 is the latest private preview. A tester found that ChatGPT ignored an attached guide but followed the same guide when pasted, so <strong>Copy guide</strong> is now the main button. The beta is available to try on request, under tester terms.
     </div>
   </section>
 
