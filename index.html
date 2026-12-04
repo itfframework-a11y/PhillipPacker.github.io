@@ -77,6 +77,14 @@
     font-stretch: 125%; font-weight: 900; font-size: clamp(2rem, 5.5vw, 3rem);
     line-height: 1; letter-spacing: -0.015em; margin: 0 0 22px;
   }
+  .axis-example { display: grid; grid-template-columns: minmax(0, 1fr) 160px; align-items: start; gap: 12px 30px; margin-top: 28px; }
+  .axis-example .minor { margin-top: 0; }
+  .axis-mark { display: block; width: 100%; height: auto; }
+  @media (max-width: 600px) {
+    .axis-example { grid-template-columns: minmax(0, 1fr); }
+    .axis-mark { width: 112px; grid-row: 1; }
+  }
+
   h3.minor { font-stretch: 112%; font-weight: 800; font-size: 1.15rem; margin: 34px 0 10px; }
   p { max-width: 64ch; margin: 0 0 16px; }
   .lede { color: var(--dim); }
@@ -255,14 +263,19 @@
   <section id="axis">
     <h2>AXIS</h2>
     <p>AXIS (Adaptive Expression Intelligence System) adapts an AI answer for the reader. A manager might want three lines; an analyst might want the reasoning. The format can change. What the evidence supports, how certain it is, and what remains unknown should not.</p>
-    <h3 class="minor">Fictional example: same finding, two ways</h3>
-    <p><strong>Quick brief:</strong> In the pilot, throughput rose 12% on one shift (moderate confidence); the other two shifts weren’t tested, and any rollout needs a way to roll back.</p>
-    <p><strong>Detailed:</strong></p>
-    <ul>
-      <li><strong>Result:</strong> The pilot measured a 12% increase in throughput on the one shift tested. Confidence is moderate.</li>
-      <li><strong>Limit:</strong> The other two shifts weren’t tested. The result doesn’t tell us what would happen there.</li>
-      <li><strong>Rollout condition:</strong> If the pilot expands, there must be a way to roll back.</li>
-    </ul>
+    <div class="axis-example">
+      <div>
+        <h3 class="minor">Fictional example: same finding, two ways</h3>
+        <p><strong>Quick brief:</strong> In the pilot, throughput rose 12% on one shift (moderate confidence); the other two shifts weren’t tested, and any rollout needs a way to roll back.</p>
+        <p><strong>Detailed:</strong></p>
+        <ul>
+          <li><strong>Result:</strong> The pilot measured a 12% increase in throughput on the one shift tested. Confidence is moderate.</li>
+          <li><strong>Limit:</strong> The other two shifts weren’t tested. The result doesn’t tell us what would happen there.</li>
+          <li><strong>Rollout condition:</strong> If the pilot expands, there must be a way to roll back.</li>
+        </ul>
+      </div>
+      <img class="axis-mark" src="axis-mark.webp" width="320" height="320" loading="lazy" alt="">
+    </div>
     <p>AXIS changes how an answer is presented; it doesn’t verify new facts. The ChatGPT plugin is private.</p>
   </section>
 
