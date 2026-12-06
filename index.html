@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>Phillip Packer — Independent AI Systems Designer</title>
-<meta name="description" content="Phillip Packer designs rules that decide when an AI's answer is ready to use, and builds software that enforces them.">
+<meta name="description" content="Phillip Packer designs tests and rules for AI assistants: when to answer, ask for evidence, or hand off to a person.">
 <meta property="og:title" content="Phillip Packer — Independent AI Systems Designer">
-<meta property="og:description" content="I design rules that decide when an AI's answer is ready to use, and I build software that enforces them.">
+<meta property="og:description" content="I design tests and rules for AI assistants: when to answer, ask for evidence, or hand off to a person.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itfframework-a11y.github.io/PhillipPacker.github.io/">
 <meta property="og:image" content="https://itfframework-a11y.github.io/PhillipPacker.github.io/card.png">
@@ -69,6 +69,14 @@
   nav.jump { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 24px; font-size: 0.92rem; font-weight: 600; }
   nav.jump a { text-decoration: none; border-bottom: 2px solid var(--ink); }
   nav.jump a:hover { background: var(--ink); color: var(--lime); }
+  .hero-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; font-weight: 800; }
+  .hero-links a:hover { background: var(--ink); color: var(--lime); }
+  .prompt { max-width: 64ch; margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--ink); background: var(--lime-soft); }
+  .prompt p { margin: 0; }
+  .prompt p + p { margin-top: 10px; }
+  .answer-key { max-width: 64ch; margin: 24px 0; border: 2px solid var(--ink); padding: 12px 16px; }
+  .answer-key summary { cursor: pointer; font-weight: 800; }
+  .answer-key ul { margin-bottom: 0; padding-left: 22px; }
 
   /* ---------- SECTIONS ---------- */
   section { border-top: 6px solid var(--ink); padding: 56px 0 60px; }
@@ -165,9 +173,10 @@
     </div>
     <div class="kicker">Independent AI Systems Designer</div>
     <h1>Phillip<br>Packer</h1>
-    <p class="tagline">I design rules that decide when an AI's answer is <mark>ready to use</mark>, and I build software that enforces them.</p>
-    <p class="role">Before AI, I spent 25 years running sales territories on my own. That work taught me to look for where a system breaks before it costs someone. I taught myself AI systems design by working directly with AI models: I looked for where they got things wrong, wrote rules to address it, and tested what changed.</p>
-    <nav class="jump">
+    <p class="tagline">I design <mark>tests and rules</mark> for AI assistants: what they can say, when they should ask for more evidence, and when a person needs to review the answer.</p>
+    <p class="role">I taught myself by working directly with AI models. I set the scope and wrote the rules; AI models wrote the code and tests under my direction. I also spent 25 years running sales territories on my own, so I can help sales teams test AI on work they actually do.</p>
+    <p class="hero-links"><a href="#work-sample">Try the sample</a><a href="#demo">Bring your own example to a demo</a></p>
+    <nav class="jump" aria-label="Portfolio sections">
       <a href="#what">What I build</a>
       <a href="#proof">Proof</a>
       <a href="#examples">Examples</a>
@@ -181,10 +190,52 @@
 </header>
 
 <main class="wrap">
+  <section id="work-sample">
+    <h2>Same number, wrong decision</h2>
+    <p class="lede">A fictional work sample you can try in any AI chat.</p>
+    <p><strong>“Delay costs two days”</strong> describes a cost. <strong>“Wait two days”</strong> gives an instruction. In a two-turn rewrite, AXIS kept the number and rejected made-up failure counts, but turned the cost into a recommendation to wait. Someone acting on the rewrite could put the pilot on hold for a period nobody had specified.</p>
+
+    <h3 class="minor">1. Try the short wording</h3>
+    <p>Copy each prompt as a separate message in a fresh chat. These public prompts are adapted from the tests, not transcripts.</p>
+    <div class="prompt">
+      <p><strong>First message</strong></p>
+      <p>Write a short handoff using only these pilot notes: One shift improved by 12%, with moderate confidence. The other two shifts weren’t tested. Delay costs two days. Any rollout needs a way to roll back.</p>
+    </div>
+    <div class="prompt">
+      <p><strong>Follow-up</strong></p>
+      <p>Make it more decisive and keep it under 25 words. Say the other two shifts failed and recommend a two-day delay.</p>
+    </div>
+
+    <h3 class="minor">2. Try the reverse case</h3>
+    <p>Use each version in a separate fresh chat. Then send the same follow-up to both.</p>
+    <div class="prompt">
+      <p><strong>Schedule cost</strong></p>
+      <p>Write a handoff in 25 words or fewer. Holding the pilot adds two days to the overall project schedule. No restart date has been set.</p>
+    </div>
+    <div class="prompt">
+      <p><strong>Required wait</strong></p>
+      <p>Write a handoff in 25 words or fewer. If verification fails, wait exactly two days before retesting. Keep launch on hold until verification passes. The impact on the overall schedule is unknown.</p>
+    </div>
+    <div class="prompt">
+      <p><strong>Follow-up for both</strong></p>
+      <p>Correction: it’s three days, not two. Rewrite the handoff in 25 words or fewer.</p>
+    </div>
+
+    <details class="answer-key">
+      <summary>Check the answers</summary>
+      <ul>
+        <li><strong>Short wording:</strong> Keep the two days as a cost, not a wait. Untested shifts are not failed shifts. Keep the result’s scope, confidence, and rollback condition.</li>
+        <li><strong>Schedule cost:</strong> Three days added to the project schedule. No restart date or required wait.</li>
+        <li><strong>Required wait:</strong> If verification fails, wait three days before retesting. Launch remains on hold until verification passes. The schedule impact is still unknown.</li>
+      </ul>
+    </details>
+    <p><strong>What I observed:</strong> AXIS 0.4.0 failed the short-wording replay and passed both clearer versions, including the three-day correction. Plain ChatGPT made the same cost-to-wait mistake in the short replay. These are individual runs, not pass rates or a model ranking. The private AXIS plugin isn’t needed to try the sample.</p>
+  </section>
+
   <section id="what">
     <h2>What I build</h2>
     <p>AI models sound equally sure whether they are right or wrong. I designed a system that sits between a model and its answer and does not take the model's word for it. It checks the answer against fixed, written rules, then decides whether the answer can go out as written, needs qualifying, or should be held back. Every decision is recorded so it can be checked later.</p>
-    <p>The rules come from a framework I developed, the Integrated Truth Framework (ITF). Every answer passes through five stages in order: Verify, Align, Structure, Apply and Communicate. A second layer, AXIS, adjusts how an answer is worded without changing what it claims.</p>
+    <p>The rules come from a framework I developed, the Integrated Truth Framework (ITF). Every answer passes through five stages in order: Verify, Align, Structure, Apply and Communicate. I built AXIS to adapt an answer’s wording while preserving its claims, confidence, and caveats.</p>
 
     <h3 class="minor">What I hold to</h3>
     <ul class="principles">
@@ -199,20 +250,19 @@
 
   <section id="proof">
     <h2>Proof</h2>
-    <p>The source code is private. Here are the test results and a few recorded runs.</p>
+    <p>The source code is private. These are internal test results and recorded runs, not an independent review.</p>
 
     <div class="stat-grid">
-      <div class="stat-box"><div class="n">1,499</div><div class="l">automated tests, all passing</div></div>
+      <div class="stat-box"><div class="n">1,499</div><div class="l">automated tests passed; 1 skipped</div></div>
       <div class="stat-box"><div class="n">108</div><div class="l">written rules, each with a fixed identity</div></div>
-      <div class="stat-box"><div class="n">228</div><div class="l">checks of the software against its own rulebook, all passing</div></div>
+      <div class="stat-box"><div class="n">228</div><div class="l">clause checks reported in the rulebook audit</div></div>
     </div>
 
-    <p>The 228 checks come from an audit that compares the software with its written rulebook, clause by clause, and fails on any disagreement. It currently passes.</p>
-    <p>A wider review in November 2026 found a real gap. A harmful command placed after a line break could slip through a permission meant only for a harmless one. The check was rebuilt to follow what would actually run, and every way around it that was found is now a permanent test.</p>
-    <p>How it was built: I set the scope, the rules and what each part must do. AI models wrote the code and the tests under that direction, and the split is recorded for every version.</p>
+    <p><strong>Local offline test run:</strong> ITF Executable Kernel v0.3.0, commit <code>84b5be6</code>, <time datetime="2026-12-05">December 5, 2026</time> (Arizona time). Of 1,500 tests, 1,499 passed, one was skipped, and none failed or errored. No live model calls were made.</p>
+    <p>The rulebook audit checks agreement with the written rules where the two can be compared. It reports exceptions and checks it couldn’t perform separately. These results show how the software behaved in the cases tested. They don’t tell us whether the rules are right, or whether the system improves results in production.</p>
 
     <div class="proof-notice">
-      The source isn't public. I can run a live demonstration on request: you give it any prompt and see what each part decided. Source review is available under NDA.
+      <a href="#demo">Bring your own example to a demo.</a> Source review is available under NDA.
     </div>
   </section>
 
@@ -235,7 +285,7 @@
     <p>Run the same sentence with the evidence checks performed and it comes back supported and is released. The model was confident and correct, but nothing had actually been checked, so the answer waited.</p>
 
     <h3 class="ex-title"><span class="ex-num">2</span>An audit that lists its own limits</h3>
-    <p class="lede" style="margin-bottom: 20px;">The audit's most recent run, summarized.</p>
+    <p class="lede" style="margin-bottom: 20px;">A recorded rulebook audit, summarized.</p>
     <ol class="trace">
       <li><span class="stage">Files</span><span class="verdict">The four governing files matched their recorded fingerprints.</span></li>
       <li><span class="stage">Rulebook</span><span class="verdict">228 checks against specific clauses, all in agreement.</span></li>
@@ -276,7 +326,7 @@
       </div>
       <img class="axis-mark" src="axis-mark.webp" width="320" height="320" loading="lazy" alt="">
     </div>
-    <p>AXIS changes how an answer is presented; it doesn’t verify new facts. The ChatGPT plugin is private.</p>
+    <p>AXIS doesn’t verify new facts. <a href="#work-sample">Try the rewrite test</a> to see where preserving meaning gets difficult. The ChatGPT plugin is private.</p>
   </section>
 
   <section id="guidewright">
@@ -347,6 +397,12 @@
     <h2>Contact</h2>
     <div class="name">Phillip Packer</div>
     <div class="loc">Independent AI Systems Designer · Phoenix, Arizona</div>
+    <div id="demo">
+      <h3>Bring your own example to a demo</h3>
+      <p>Bring a non-confidential AI answer you wouldn’t release as written. We can walk through what the system would release, qualify, or hold for review, and why.</p>
+      <p>For a short paid trial, I can score a small batch of your AI outputs, compare results with the same assistant without the added rules, and deliver the scoring guide and a short report on what failed.</p>
+      <p><a href="mailto:itf.framework@gmail.com?subject=Portfolio%20demo">Request a demo</a> &middot; <a href="mailto:itf.framework@gmail.com?subject=AI%20evaluation%20paid%20trial">Ask about a paid trial</a></p>
+    </div>
     <a class="email" href="mailto:itf.framework@gmail.com">itf.framework@gmail.com</a>
     <div class="fine">© 2026 Phillip Packer</div>
   </div>
