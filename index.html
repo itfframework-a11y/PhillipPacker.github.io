@@ -331,52 +331,31 @@
 
   <section id="guidewright">
     <h2>Guidewright</h2>
-    <p>Answer a few questions in Guidewright, then copy a reusable guide into a new AI chat. The guide sets out what the assistant should do and what limits it should follow. Guidewright was called ITF Stack Builder until November 2026.</p>
-    <p>Each guide comes with a record of how it was built and tests you can run with and without the guide. An assistant following a guide isn’t the same as the guide improving its answers.</p>
+    <p>Guidewright turns a short description of what you want AI to do into reusable instructions you can read, edit, and paste into a new chat. A step-by-step builder is still available. The builder runs in your browser and makes no AI calls.</p>
 
     <figure class="shot">
-      <img src="guidewright-home.jpg" width="800" height="500" loading="lazy" alt="The Guidewright home screen: a confidential-beta notice, then a heading reading 'Build a reusable operating guide for an AI assistant', with 'reusable' highlighted in yellow, beside an illustration of a builder stacking the five parts of a guide.">
-      <figcaption>The home screen of the 2.2 preview.</figcaption>
+      <img src="guidewright-home.jpg" width="800" height="500" loading="lazy" alt="An earlier Guidewright home screen with an illustration of a builder stacking the five parts of a guide.">
+      <figcaption>An earlier prototype, before the one-sentence builder.</figcaption>
     </figure>
 
-    <ul class="principles">
-      <li>Runs entirely in the browser: no accounts, no server, no AI calls</li>
-      <li>Works offline and can be installed</li>
-      <li>Short guide by default, each rule stated once, with more detail one click away</li>
-      <li>Advanced users can rename the checks or turn off optional rules; the core safeguards stay on</li>
-      <li>A one-screen summary of the finished guide, where each promise appears only if the rule behind it is really in the guide</li>
-    </ul>
-
-    <p style="margin-top: 26px;">It is upfront about what it can't do. A guide built from the basic questions adds general rules, not subject expertise, and the app says so until specialized instructions are added. Every guide also says that an assistant claiming it checked something is not proof that it did.</p>
-
+    <p><strong>What I tested:</strong> In a fictional customer-service handoff, both the Guidewright export and a shared document led to the right decisions on all four delivery cases. Guidewright flagged stale rules, but the shared document was easier to update in that trial. I haven’t found a consistent advantage over a good reusable prompt.</p>
     <div class="proof-notice">
-      <strong>Status:</strong> 2.1.1 is a verified beta, and 2.2.0-alpha.17 is the latest private preview. A tester found that ChatGPT ignored an attached guide but followed the same guide when pasted, so <strong>Copy guide</strong> is now the main button. The beta is available to try on request, under tester terms.
+      <strong>Status:</strong> The latest local prototype, v17, makes it easier to edit rules in plain language. It passed 176 automated browser checks, but a separate test found it still let me add an instruction to treat estimates as confirmed dates. That’s why this build is still a prototype, not a compliance tool.
     </div>
   </section>
 
   <section id="syntegrate">
     <h2>Syntegrate</h2>
-    <p>Syntegrate is a guided conversation for adults about how they reason, learn and make sense of things. If they ask, and only then, it writes a seven-part reflection built only from what they said. It started as one of my frameworks and is now a working app in private beta.</p>
-    <p>It is meant to work the opposite way from a personality test. A test hands you a result. Here every observation says what it is based on and can be corrected by the person it describes.</p>
+    <p>Syntegrate is a guided conversation for adults who want to look more closely at how they think, learn, or approach a problem. It asks questions about what you’ve said. If you choose, it can also write a longer reflection that you can agree with, revise, or dispute. It doesn’t diagnose, assign personality types, or replace therapy.</p>
 
     <figure class="shot">
-      <img src="syntegrate-main.jpg" width="800" height="500" loading="lazy" alt="The Syntegrate main page: a heading reading 'See how you think, in your own words.' beside an illustrative example of a short note and the reflection section written from it, with Agree, Revise and Disagree buttons.">
-      <figcaption>The main page of the private beta.</figcaption>
+      <img src="syntegrate-main.jpg" width="800" height="500" loading="lazy" alt="An earlier Syntegrate screen showing an example reflection with Agree, Revise and Disagree buttons.">
+      <figcaption>An earlier screen showing how someone can correct a reflection.</figcaption>
     </figure>
 
-    <ul class="principles">
-      <li>Asks permission before writing any reflection, and you can say no</li>
-      <li>One section at a time; you can agree with, dispute or revise each</li>
-      <li>Corrections are kept, so a disputed observation doesn't come back as fact</li>
-      <li>Pause, skip or change direction at any point</li>
-      <li>Export everything, or delete it along with everything derived from it</li>
-      <li>Safety screening can stop the conversation, and stops it when unsure</li>
-    </ul>
-
-    <p style="margin-top: 26px;">It gives no scores, labels, personality types, diagnoses or predictions, and never builds a profile across sessions. When there isn't enough to go on, the reflection has to say so. It is not therapy, medical care or an emergency service, and it says so before a session starts.</p>
-
+    <p><strong>What I tested:</strong> I tested whether the app carries a correction into the next reply and ends the conversation without another question when asked to stop. Both worked in local browser tests. The updated build also passed 72 automated checks, and I confirmed one live AI reply on the hosted beta.</p>
     <div class="proof-notice">
-      <strong>Status:</strong> private beta for adults, before its first outside tester. Launch and payments stay locked behind a written checklist. The latest full evaluation of the local build passed all 19 automated checks after an earlier failed run was fixed. Five checks still need a human reviewer, and billing and the checks that one user can't see another's data haven't been run, so it isn't ready to launch. Adults interested in testing can get in touch.
+      <strong>Status:</strong> Sign-in-only private beta. One hosted reply confirms the connection worked in that session. It doesn’t establish consistent reply quality or readiness for public launch.
     </div>
   </section>
 
