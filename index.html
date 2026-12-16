@@ -326,6 +326,14 @@
       </div>
       <img class="axis-mark" src="axis-mark.webp" width="320" height="320" loading="lazy" alt="">
     </div>
+    <h3 class="minor" id="axis-agent-status">Agent interface prototype: did it actually send?</h3>
+    <p>I built a private prototype to explore AXIS as an interface for an agent. In a fictional delivery-update workflow, the chat shows one short status line that changes only when there’s evidence for the change:</p>
+    <ol>
+      <li><strong>Approved draft · Not sent.</strong> The approved email calls Monday an estimate, not a promise. Editing the draft resets approval.</li>
+      <li><strong>Send not confirmed.</strong> A timeout doesn’t tell us whether the email went out. Check the send log before retrying.</li>
+      <li><strong>Sent · Delivery not verified.</strong> A send record for the matching order and approved draft confirms it went out. A record for a different order doesn’t count.</li>
+    </ol>
+    <p>This was a simulation: no email was sent, and the prototype wasn’t connected to the ITF kernel. A separate mockup comparison didn’t show a clear advantage over ordinary chat.</p>
     <p>AXIS doesn’t verify new facts. <a href="#work-sample">Try the rewrite test</a> to see where preserving meaning gets difficult. The ChatGPT plugin is private.</p>
   </section>
 
